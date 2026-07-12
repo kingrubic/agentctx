@@ -42,7 +42,7 @@ The complete v0.1 milestone: storage, hooks, LLM extraction, MCP server, CLAUDE.
 - `confidence: "explicit" | "inferred"` discriminator — inferred facts start with a lower score and require reinforcement
 - `scope: "project" | "global"` on preferences — global preferences feed the developer profile store
 - `flush_ok` sentinel for trivial sessions (nothing written)
-- Prompt caching on the system prompt (~80% cost reduction on repeated daily calls)
+- Prompt caching on the system prompt (lower system-prompt read cost for calls within the 5-minute cache TTL)
 - Long transcript handling: full for ≤15K tokens; first 3K + last 17K for 15–50K; Map-Reduce above 50K
 - OQ-2 resolved: absent/empty `ANTHROPIC_API_KEY` → extraction exits 0 without touching the network; deterministic capture, digest, injection, and MCP remain fully functional
 

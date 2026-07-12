@@ -69,7 +69,7 @@ Each milestone ships something independently useful.
 - `confidence: "explicit" | "inferred"` discriminator — inferred facts start with lower score, require reinforcement across sessions
 - `scope: "project" | "global"` on preferences — global preferences feed the developer profile store
 - `flush_ok` sentinel — trivial sessions write nothing
-- Prompt caching on the system prompt (~80% reduction on repeated daily calls)
+- Prompt caching on the system prompt (lower system-prompt read cost for calls within the 5-minute cache TTL)
 - Long transcript handling: first 3K + last 17K tokens for 15–50K transcripts; Map-Reduce above 50K
 - Graceful degradation: if no API key (OQ-2), fall back to deterministic capture only
 

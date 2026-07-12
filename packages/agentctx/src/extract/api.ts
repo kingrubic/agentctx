@@ -4,7 +4,7 @@
  * Plain fetch, no SDK: the v0.1 target is zero runtime dependencies beyond
  * better-sqlite3 (SPEC §2.2), and ADR-009 explicitly allows raw fetch for
  * this one call. Haiku 4.5 with a prompt-caching breakpoint on the system
- * prompt — after the first session of the day, system-prompt reads cost 0.1×.
+ * prompt — calls within the 5-minute ephemeral TTL can read the cached prompt at 0.1×.
  */
 
 export const ANTHROPIC_API_URL = "https://api.anthropic.com/v1/messages";
