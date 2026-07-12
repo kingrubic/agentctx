@@ -13,6 +13,7 @@ import type { Database } from "better-sqlite3";
 import { isJsonObject } from "../claude/json-file.js";
 import { insertRecord, listRecords } from "../storage/records.js";
 import { BODY_MAX_CHARS } from "../storage/types.js";
+import { truncateChars } from "../strings.js";
 
 export interface ProfileEntry {
   title: string;
@@ -296,5 +297,5 @@ function readPackageJson(dir: string): PackageJson | null {
 }
 
 function clip(body: string): string {
-  return body.length <= BODY_MAX_CHARS ? body : `${body.slice(0, BODY_MAX_CHARS - 1)}…`;
+  return truncateChars(body, BODY_MAX_CHARS);
 }

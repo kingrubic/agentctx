@@ -20,6 +20,7 @@ import { openDatabase } from "../storage/db.js";
 import { resolveProjectId } from "../storage/namespace.js";
 import { insertRecord } from "../storage/records.js";
 import { BODY_MAX_CHARS, TITLE_MAX_CHARS } from "../storage/types.js";
+import { truncateChars } from "../strings.js";
 import { linkRecordToEntity, upsertNode } from "./entities.js";
 import type { HookEnv } from "./env.js";
 import type { HookPayload } from "./payload.js";
@@ -206,7 +207,7 @@ function firstLine(text: string): string {
 }
 
 function clamp(text: string, max: number): string {
-  return text.length <= max ? text : `${text.slice(0, max - 1)}…`;
+  return truncateChars(text, max);
 }
 
 function extractSourceFile(text: string): string | undefined {

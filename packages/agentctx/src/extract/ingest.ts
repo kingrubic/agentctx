@@ -23,6 +23,7 @@ import {
   type RecordType,
   TITLE_MAX_CHARS,
 } from "../storage/types.js";
+import { truncateChars } from "../strings.js";
 import type { ExtractionResult } from "./schema.js";
 
 export interface IngestStats {
@@ -220,7 +221,7 @@ function applyReinforcement(
 
 function clampTitle(text: string): string {
   const oneLine = text.replace(/\s+/g, " ").trim();
-  return oneLine.length <= TITLE_MAX_CHARS ? oneLine : `${oneLine.slice(0, TITLE_MAX_CHARS - 1)}…`;
+  return truncateChars(oneLine, TITLE_MAX_CHARS);
 }
 
 function bullets(items: string[]): string {

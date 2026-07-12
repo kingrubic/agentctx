@@ -12,6 +12,7 @@ import { closeSync, existsSync, fstatSync, openSync, readSync } from "node:fs";
 import { openDatabase } from "../storage/db.js";
 import { resolveProjectId } from "../storage/namespace.js";
 import { insertRecord } from "../storage/records.js";
+import { truncateChars } from "../strings.js";
 import type { HookEnv } from "./env.js";
 import type { HookPayload } from "./payload.js";
 
@@ -30,10 +31,7 @@ export async function runPreCompact(env: HookEnv, payload: HookPayload): Promise
   }
 
   const projectId = resolveProjectId(payload.cwd ?? env.cwd);
-  const excerpt =
-    lastPrompt.length > PROMPT_EXCERPT_MAX_CHARS
-      ? `${lastPrompt.slice(0, PROMPT_EXCERPT_MAX_CHARS)}…`
-      : lastPrompt;
+  const excerpt = truncateChars(lastPrompt, PROMPT_EXCERPT_MAX_CHARS);
 
   const db = openDatabase(env.dbPath);
   try {
