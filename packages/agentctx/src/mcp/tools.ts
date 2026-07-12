@@ -26,6 +26,7 @@ import {
   SCOPES,
   type Scope,
   StorageError,
+  TITLE_MAX_CHARS,
 } from "../storage/types.js";
 
 /** SPEC §5 `ctx_search`: limit ≤ 15, default 10. */
@@ -364,14 +365,17 @@ export function toolDefinitions(): ToolDefinition[] {
     {
       name: "ctx_record",
       description:
-        "Record a fact explicitly: a decision, convention, preference, discovery, bugfix, or handover. " +
+        "Record a fact explicitly: a decision, convention, preference, discovery, bugfix, handover, or profile. " +
         "One atomic fact per record. Optionally supersedes an existing record.",
       inputSchema: {
         type: "object",
         properties: {
           type: { type: "string", enum: [...RECORD_TYPES] },
-          title: { type: "string", description: "Short title (max 120 chars)" },
-          body: { type: "string", description: "The fact, with rationale (max 2000 chars)" },
+          title: { type: "string", description: `Short title (max ${TITLE_MAX_CHARS} chars)` },
+          body: {
+            type: "string",
+            description: `The fact, with rationale (max ${BODY_MAX_CHARS} chars)`,
+          },
           supersedes: {
             type: "string",
             description: "Id of a record this one replaces",
