@@ -107,7 +107,7 @@ describe("hook session-start", () => {
         projectId: t.projectId,
         type: "profile",
         title: "Stack",
-        body: "Node.js 20, TypeScript, Vitest",
+        body: "Node.js 20\nTypeScript\nVitest",
         source: "cli",
       });
     } finally {
@@ -116,7 +116,7 @@ describe("hook session-start", () => {
 
     await t.run("session-start", basePayload());
     const ctx = additionalContext(t.emitted[0]);
-    expect(ctx).toContain("Stack: Node.js 20");
+    expect(ctx).toContain("- Stack: Node.js 20\n  TypeScript\n  Vitest");
   });
 
   it("treats a corrupt digest file as absent and degrades to the fallback", async () => {

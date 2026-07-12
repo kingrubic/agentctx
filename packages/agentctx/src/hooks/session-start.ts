@@ -12,6 +12,7 @@
  * re-counted in `sessions.tokens_injected` because it is re-paid.
  */
 import { existsSync } from "node:fs";
+import { formatProfileLine } from "../profile/format.js";
 import { openDatabase } from "../storage/db.js";
 import { resolveProjectId } from "../storage/namespace.js";
 import { listRecords } from "../storage/records.js";
@@ -53,7 +54,7 @@ function profileOnlyFallback(env: HookEnv, projectId: string): string {
         return "";
       }
       // listRecords is newest-first; reverse keeps detection order (Stack, Commands, …).
-      const lines = profiles.map((r) => `- ${r.title}: ${r.body}`).reverse();
+      const lines = profiles.map(formatProfileLine).reverse();
       const text = `Project profile (agentctx):\n${lines.join("\n")}`;
       return truncateToTokens(text, FALLBACK_PROFILE_MAX_TOKENS);
     } finally {

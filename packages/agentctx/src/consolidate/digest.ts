@@ -16,6 +16,7 @@ import type { Database } from "better-sqlite3";
 import { writeJsonObject } from "../claude/json-file.js";
 import { type DigestFile, type DigestSection, digestFilePath } from "../hooks/digest.js";
 import { truncateToTokens } from "../hooks/tokens.js";
+import { formatProfileLine } from "../profile/format.js";
 import { rowToRecord } from "../storage/records.js";
 import type { ContextRecord } from "../storage/types.js";
 import { GLOBAL_PROJECT_ID } from "../storage/types.js";
@@ -42,7 +43,7 @@ export function buildDigestSections(
   const profiles = currentRecords(db, projectId, "type = 'profile'", "recorded_at ASC");
   if (profiles.length > 0) {
     sections.profile = truncateToTokens(
-      `Project profile (agentctx):\n${profiles.map((r) => `- ${r.title}: ${r.body}`).join("\n")}`,
+      `Project profile (agentctx):\n${profiles.map(formatProfileLine).join("\n")}`,
       SECTION_BUDGET_TOKENS.profile,
     );
   }
